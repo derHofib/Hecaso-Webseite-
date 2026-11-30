@@ -1,0 +1,40 @@
+---
+import Icon from "../Icon.astro";
+import { KONTAKT_BESTAETIGT, KONTAKT_EMAIL, vorfuehrungLink } from "../../lib/kontakt";
+import { neuigkeiten, datumLang, artLabel } from "../../lib/inhalte";
+const neueste = (await neuigkeiten()).slice(0, 3);
+---
+{neueste.length > 0 && (
+  <section class="abschnitt" aria-labelledby="neu-titel">
+    <div class="w">
+      <div class="neu-kopf" data-zeigen>
+        <div><span class="ueber"><Icon name="newspaper" groesse="k" /> Neuigkeiten</span><h2 id="neu-titel">Was sich in hecaso tut.</h2></div>
+        <a class="knopf s kl" href="/neuigkeiten">Alle Neuigkeiten <Icon name="arrow-right" groesse="k" /></a>
+      </div>
+      <div class="neu-liste">
+        {neueste.map((n, i) => (
+          <a class="karte neu-karte" href={`/neuigkeiten/${n.slug}`} data-zeigen style={`--v:${i}`}>
+            <span class="marker">{artLabel[n.entry.art]}</span>
+            <b>{n.entry.titel}</b>
+            <p>{n.entry.kurz}</p>
+            <time datetime={n.entry.datum}>{datumLang(n.entry.datum!)}</time>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="abschluss" id="kontakt" aria-labelledby="kontakt-titel" data-zeigen>
+  <span class="ueber"><Icon name="rocket" groesse="k" /> Loslegen</span>
+  <h2 id="kontakt-titel">Bereit, wenn Sie es sind.</h2>
+  <p class="lead">Buchen Sie hecaso direkt online. Oder wir zeigen es Ihnen erst in einer Vorführung mit Beispieldaten, unverbindlich und ohne Vorbereitung.</p>
+  <div class="cta">
+    <a class="knopf p" href="/preise">Preise ansehen und buchen <Icon name="arrow-right" groesse="k" /></a>
+    <a class="knopf s" href={vorfuehrungLink}><Icon name="calendar-check" groesse="k" /> Vorführung anfragen</a>
+  </div>
+  <p class="kontakt-zeile">
+    Oder schreiben Sie uns: <a href={`mailto:${KONTAKT_EMAIL}`}>{KONTAKT_EMAIL}</a>
+    {!KONTAKT_BESTAETIGT && <span class="platzh klein">Adresse vorläufig</span>}
+  </p>
+</section>

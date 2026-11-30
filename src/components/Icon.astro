@@ -1,0 +1,23 @@
+---
+/*
+ * Symbole aus lucide-static, beim Bauen als SVG eingesetzt. Kein Icon-Font und
+ * kein Laufzeit-Skript: die Seite lädt nur die Symbole, die sie zeigt.
+ */
+interface Props {
+  name: string;
+  groesse?: "k" | "g";
+  class?: string;
+}
+const { name, groesse, class: klasse = "" } = Astro.props;
+const alle = import.meta.glob<string>("/node_modules/lucide-static/icons/*.svg", { query: "?raw", import: "default" });
+const laden = alle[`/node_modules/lucide-static/icons/${name}.svg`];
+if (!laden) throw new Error(`Symbol fehlt: ${name}`);
+const roh = await laden();
+const svg = roh
+  .replace(/<!--[\s\S]*?-->/, "")
+  .replace(/class="[^"]*"/, `class="i ${groesse ?? ""} ${klasse}" aria-hidden="true" focusable="false"`)
+  .replace(/\s(width|height)="24"/g, "")
+  .replace(/stroke-width="2"/, "")
+  .trim();
+---
+<Fragment set:html={svg} />

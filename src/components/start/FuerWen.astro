@@ -1,0 +1,30 @@
+---
+import Icon from "../Icon.astro";
+const personen = [
+  { sym: "heart-handshake", c: "", rolle: "Im Dienst", titel: "Betreuer:innen und Fachkräfte", zitat: "Ich will wissen, was heute ansteht, und meinen Bericht schreiben, bevor ich nach Hause gehe.", punkte: ["Startseite mit dem Tag", "Bericht in zwei Minuten", "Am Handy dabei"] },
+  { sym: "house", c: "b", rolle: "Leitung", titel: "Einrichtungs- und Bereichsleitung", zitat: "Ich brauche Überblick über Belegung, Fristen und Team, ohne jeden Tag nachzufragen.", punkte: ["Auslastung und Fristen", "Vertretung und Rechte", "Mehrere Standorte"] },
+  { sym: "landmark", c: "a", rolle: "Verwaltung", titel: "Träger und Verwaltung", zitat: "Unsere Nachweise gegenüber Ämtern müssen stimmen und belastbar sein.", punkte: ["Kassenbuch und Abschluss", "Kostenübernahmen", "Datenschutz und Löschfristen"] },
+  { sym: "user-round", c: "c", rolle: "Bewohner:innen", titel: "Klient:innen", zitat: "Ich will meiner Betreuerin schreiben können und wissen, wann mein nächster Termin ist.", punkte: ["Eigener, schlanker Zugang", "Gespräch anfragen", "Meine Termine"] },
+];
+---
+<section class="abschnitt" id="fuer-wen" aria-labelledby="fuer-wen-titel">
+  <div class="w">
+    <div class="kopfz" data-zeigen>
+      <span class="ueber"><Icon name="users" groesse="k" /> Für wen</span>
+      <h2 id="fuer-wen-titel">Für alle, die im Haus Verantwortung tragen.</h2>
+      <p class="lead">Jede Rolle sieht, was sie braucht, und nur das. Die Rechte legt der Träger selbst fest.</p>
+    </div>
+    <div class="ziel">
+      {personen.map((p, i) => (
+        <article class="person karte" data-zeigen style={`--v:${i}`}>
+          <div class={`sym gr ${p.c}`}><Icon name={p.sym} groesse="g" /></div>
+          <div class="rolle">{p.rolle}</div>
+          <h3>{p.titel}</h3>
+          <p class="zitat">„{p.zitat}“</p>
+          <ul>{p.punkte.map((x) => <li><Icon name="check" groesse="k" /> {x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="fussnote">Typische Aussagen aus dem Alltag, keine Kundenzitate.</p>
+  </div>
+</section>

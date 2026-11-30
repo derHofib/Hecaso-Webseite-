@@ -1,0 +1,42 @@
+{
+  "name": "hecaso-webseite",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node ./dist/server/entry.mjs",
+    "check": "astro check",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "pruefen:kontrast": "node scripts/kontrast.mjs",
+    "pruefen:ueberlauf": "node scripts/ueberlauf.mjs",
+    "fotos": "node scripts/fotos.mjs",
+    "pruefen:buchung": "node scripts/buchung-ablauf.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.1.14",
+    "@astrojs/react": "7.1.9",
+    "@keystatic/astro": "6.0.0",
+    "@keystatic/core": "0.6.10",
+    "@markdoc/markdoc": "^0.4.0",
+    "astro": "7.4.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "23.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "lucide-static": "1.84.0",
+    "playwright": "1.63.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  }
+}

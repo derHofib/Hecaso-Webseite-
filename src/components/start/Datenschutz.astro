@@ -1,0 +1,34 @@
+---
+import Icon from "../Icon.astro";
+const punkte = [
+  ["database", "Getrennt je Träger", "Jeder Träger hat einen streng abgeschotteten Datenbereich, durchgesetzt direkt in der Datenbank."],
+  ["key-round", "Rechte bis ins Detail", "Je Modul und Aktion einstellbar. Sensible Rechte sind gesondert und werden bei Vertretung nicht automatisch mitgegeben."],
+  ["eye-off", "Initialen statt Namen", "Wer nicht berechtigt ist, sieht nur „S. B.“. Der volle Name bleibt für Amtsnachfragen erhalten."],
+  ["lock", "Unveränderliche Nachweise", "Kassenbuchungen, Rechnungen und abgeschlossene Protokolle werden nie überschrieben, nur storniert oder mit Historie korrigiert."],
+  ["timer-reset", "Löschfristen, automatisch", "Chat, Klientendaten und Rückmeldungen werden nach Ihrer Frist gelöscht oder anonymisiert."],
+  ["fingerprint", "Sichere Anmeldung", "Zwei-Faktor mit Authenticator-App, Protokoll wichtiger Änderungen, Vier-Augen-Prinzip bei heiklen Schritten."],
+];
+---
+<!-- Beim Hineinscrollen dunkelt der Seitengrund von Creme nach Tannengrün ab. -->
+<section class="abschnitt datenschutz" id="datenschutz" data-szene="durchlauf" aria-labelledby="datenschutz-titel">
+  <div class="ds-grund" aria-hidden="true"></div>
+  <div class="band">
+    <div class="w">
+      <div data-zeigen>
+        <span class="ueber"><Icon name="shield-check" groesse="k" /> Datenschutz</span>
+        <h2 id="datenschutz-titel">Sozialdaten verdienen mehr als ein Häkchen.</h2>
+        <p class="lead">hecaso verarbeitet besonders schützenswerte Daten nach Art. 9 DSGVO und SGB X. Deshalb steckt der Schutz in der Datenbank selbst und nicht nur in der Oberfläche.</p>
+      </div>
+      <ul class="gitter">
+        {punkte.map(([sym, t, p], i) => (
+          <li class="punkt" data-zeigen style={`--v:${i}`}>
+            <div class="sym"><Icon name={sym} /></div>
+            <b>{t}</b>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="ds-fuss"><Icon name="info" groesse="k" /> <span><span class="platzh klein">Platzhalter</span> Angaben zu Serverstandort, Auftragsverarbeitung und Zertifizierung folgen, sobald sie verbindlich sind.</span></p>
+    </div>
+  </div>
+</section>

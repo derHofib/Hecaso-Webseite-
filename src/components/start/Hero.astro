@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import Icon from "../Icon.astro";
+import heute from "../../assets/app/umgesetzt-1-heute-hell.jpg";
+import handy from "../../assets/app/umgesetzt-6-handy-hell.jpg";
+---
+<section class="hero" data-szene="durchlauf">
+  <div class="w">
+    <div class="hero-text">
+      <span class="pille"><i>Neu</i> Fallverwaltung für Betreutes Wohnen</span>
+      <h1>
+        <span class="zeile" style="--v:0">Mehr Zeit für</span>
+        <span class="zeile" style="--v:1">Menschen.</span>
+        <em class="zeile" style="--v:2">Weniger für Zettel.</em>
+      </h1>
+      <p class="lead">hecaso bündelt Klientenakte, Belegung, Dokumentation, Kassenbuch und Teamabsprachen an einem Ort. Gebaut für den Alltag in sozialen Wohnangeboten und mit dem Sozialdatenschutz als Grundlage, nicht als Zusatz.</p>
+      <div class="cta">
+        <a class="knopf p" href="/preise">hecaso buchen <Icon name="arrow-right" groesse="k" /></a>
+        <a class="knopf s" href="#kontakt"><Icon name="calendar-check" groesse="k" /> Vorführung anfragen</a>
+      </div>
+      <ul class="merk">
+        <li><Icon name="monitor-smartphone" groesse="k" /> Rechner, Tablet und Handy</li>
+        <li><Icon name="shield-check" groesse="k" /> Strikt getrennt je Träger</li>
+        <li><Icon name="palette" groesse="k" /> In Ihrer Trägerfarbe</li>
+      </ul>
+    </div>
+    <div class="buehne">
+      <div class="rechner-huelle">
+        <div class="rechner">
+          <div class="punkte" aria-hidden="true"><i></i><i></i><i></i></div>
+          <Image src={heute} widths={[560, 760, 1100, 1500]} sizes="(max-width: 700px) 92vw, 620px" alt="hecaso am Rechner: die Startseite „Heute im Haus“ mit Auslastung, offenen Aufgaben und Terminen" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+      <div class="handy-huelle">
+        <div class="handy">
+          <Image src={handy} widths={[230, 320, 460]} sizes="(max-width: 700px) 150px, 214px" alt="hecaso am Handy: dieselbe Startseite, für den kleinen Bildschirm angeordnet" loading="eager" />
+        </div>
+      </div>
+      <div class="schwebe s1"><div class="sym"><Icon name="pen-line" /></div><div><b>HZL ausgezahlt</b><span>mit Unterschrift auf dem Bildschirm</span></div></div>
+      <div class="schwebe s2"><div class="sym c"><Icon name="bell-ring" /></div><div><b>Kostenübernahme endet</b><span>in 30 Tagen · Aufgabe angelegt</span></div></div>
+    </div>
+  </div>
+</section>

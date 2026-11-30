@@ -1,0 +1,18 @@
+---
+import Grundlayout from "../layouts/Grundlayout.astro";
+import Icon from "./Icon.astro";
+import { rechtstext, type RechtstextName } from "../lib/inhalte";
+import "../styles/text.css";
+interface Props { name: RechtstextName }
+const t = await rechtstext(Astro.props.name);
+---
+<Grundlayout titel={`${t.titel} – hecaso`}>
+  <article class="w textseite">
+    <h1>{t.titel}</h1>
+    {t.fassung && <div class="meta">Fassung {t.fassung}</div>}
+    {t.platzhalter && (
+      <p class="platzhalter-hinweis"><Icon name="triangle-alert" groesse="k" /> Platzhalter: Dieser Text ist noch nicht verbindlich. Er wird vor dem Start der Seite eingefügt und rechtlich geprüft.</p>
+    )}
+    <div class="fliesstext" set:html={t.html} />
+  </article>
+</Grundlayout>

@@ -1,0 +1,23 @@
+---
+import Grundlayout from "../../layouts/Grundlayout.astro";
+import Icon from "../../components/Icon.astro";
+import "../../styles/buchen.css";
+---
+<Grundlayout titel="Willkommen bei hecaso">
+  <div class="w buchen">
+    <div class="fenster" style="margin-top:40px">
+      <div class="b-schritt fertig">
+        <div class="gross"><Icon name="party-popper" /></div>
+        <h1 style="font-size:28px">Willkommen bei hecaso!</h1>
+        <p class="s">Vielen Dank für Ihre Bestellung. Wir richten Ihren Träger jetzt ein. Sobald das erledigt ist, bekommen Sie eine E-Mail mit dem Link, um Ihr Passwort zu setzen.</p>
+        <ul class="laeuft">
+          <li><Icon name="circle-check" groesse="k" /> Zahlung angenommen <span class="marker">erledigt</span></li>
+          <li><Icon name="server-cog" groesse="k" /> Träger wird angelegt <span class="marker a">folgt</span></li>
+          <li><Icon name="mail" groesse="k" /> Einladung per E-Mail <span class="marker a">folgt</span></li>
+        </ul>
+        <a class="knopf p" href="https://app.hecaso.de">Zur Anmeldung auf app.hecaso.de <Icon name="arrow-right" groesse="k" /></a>
+        <p class="hinw"><Icon name="receipt-text" groesse="k" /> Rechnung und AV-Vertrag kommen zusätzlich per E-Mail</p>
+      </div>
+    </div>
+  </div>
+</Grundlayout>

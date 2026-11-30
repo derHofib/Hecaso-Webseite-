@@ -1,0 +1,295 @@
+.preiskopf {
+  text-align: center;
+  padding: 40px 0 10px;
+}
+.preiskopf h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 800;
+  margin: 16px 0 14px;
+  letter-spacing: -0.035em;
+}
+.preiskopf .lead {
+  margin: 0 auto;
+}
+
+/* Umschalter monatlich/jährlich: der grüne Schieber gleitet unter den Text. */
+.umsch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  box-shadow: var(--schatten);
+  border-radius: var(--r-pille);
+  padding: 5px;
+  margin-top: 28px;
+  font-weight: 700;
+  font-size: 15.5px;
+}
+.umsch button {
+  position: relative;
+  z-index: 1;
+  padding: 9px 20px;
+  border-radius: var(--r-pille);
+  color: var(--text-2);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.4s var(--kurve);
+}
+.umsch button[aria-checked="true"] {
+  color: var(--auf-accent);
+}
+.umsch button i {
+  font-style: normal;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: var(--r-pille);
+  padding: 1px 9px;
+  font-size: 13px;
+}
+.umsch-schieber {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: var(--r-pille);
+  background: var(--accent);
+  transform: translateX(100%);
+  transition: transform 0.5s var(--kurve);
+}
+.umsch[data-weise="monatlich"] .umsch-schieber {
+  transform: translateX(0);
+}
+
+.tarife {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 44px;
+  align-items: start;
+}
+.tarif {
+  background: var(--surface);
+  border-radius: 34px;
+  box-shadow: var(--schatten-gross);
+  padding: 38px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.tarif .band2 {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+.tarif h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0;
+}
+.tarif.ver h2 {
+  margin-top: 10px;
+}
+.tarif .sub {
+  color: var(--text-2);
+  margin-top: 6px;
+}
+.preiszeile {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 6px;
+}
+.preiszeile small {
+  color: var(--text-3);
+  font-weight: 700;
+  font-size: 16px;
+}
+.betrag-gross {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.platzh.gross {
+  font-size: 26px;
+}
+.regler {
+  margin-top: 24px;
+  background: var(--surface-2);
+  border-radius: 22px;
+  padding: 20px 22px;
+}
+.regler .rz {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-weight: 700;
+}
+.regler output {
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.regler input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 22px 0 12px;
+  border-radius: var(--r-pille);
+  background: linear-gradient(to right, var(--accent) var(--anteil, 20%), var(--surface-3) var(--anteil, 20%));
+  cursor: pointer;
+}
+.regler input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 5px var(--accent-soft-2);
+}
+.regler input[type="range"]::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 5px var(--accent-soft-2);
+}
+.regler .skala {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 700;
+}
+.summe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--linie);
+  font-weight: 700;
+}
+.summe b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.alles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+  margin-top: 26px;
+  list-style: none;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.alles li {
+  display: flex;
+  gap: 9px;
+}
+.alles .i {
+  color: var(--accent);
+  margin-top: 3px;
+}
+.tarif .knopf {
+  width: 100%;
+  margin-top: 28px;
+}
+.tarif .fein {
+  text-align: center;
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.tarif.ver {
+  background: linear-gradient(160deg, var(--tanne), var(--tanne-2));
+  color: var(--auf-tanne);
+}
+.tarif.ver .ueber {
+  color: var(--tanne-akzent);
+}
+.tarif.ver .sub,
+.tarif.ver .alles li {
+  color: var(--auf-tanne-2);
+}
+.tarif.ver .alles .i {
+  color: var(--tanne-akzent);
+}
+.tarif.ver .alles {
+  grid-template-columns: 1fr;
+}
+.tarif.ver .knopf.s {
+  background: var(--auf-tanne);
+  color: var(--tanne);
+}
+.vertrauen {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+.vertrauen li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--glas);
+  border-radius: 20px;
+  padding: 16px 18px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.vertrauen span {
+  display: block;
+  font-weight: 600;
+  color: var(--text-3);
+  font-size: 13px;
+}
+.preis-hinweis {
+  text-align: center;
+  color: var(--text-3);
+  font-weight: 600;
+  font-size: 14.5px;
+  margin: 30px 0 20px;
+}
+
+@media (max-width: 960px) {
+  .tarife {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vertrauen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .preiskopf {
+    padding: 24px 0 0;
+  }
+  .vertrauen,
+  .alles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tarif {
+    padding: 24px;
+    border-radius: 28px;
+  }
+  .tarif .band2 {
+    position: static;
+    margin-bottom: 12px;
+    align-self: flex-start;
+  }
+  .umsch {
+    font-size: 14px;
+  }
+  .umsch button {
+    padding: 8px 14px;
+  }
+}

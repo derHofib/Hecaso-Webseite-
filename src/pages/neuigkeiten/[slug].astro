@@ -1,0 +1,21 @@
+---
+import Grundlayout from "../../layouts/Grundlayout.astro";
+import Icon from "../../components/Icon.astro";
+import { neuigkeiten, markdocZuHtml, datumLang, artLabel } from "../../lib/inhalte";
+import "../../styles/text.css";
+
+export async function getStaticPaths() {
+  const liste = await neuigkeiten();
+  return liste.map((n) => ({ params: { slug: n.slug }, props: { eintrag: n.entry } }));
+}
+const { eintrag } = Astro.props;
+const html = await markdocZuHtml(eintrag.inhalt);
+---
+<Grundlayout titel={`${eintrag.titel} – hecaso`} beschreibung={eintrag.kurz} aktiv="neuigkeiten">
+  <article class="w textseite">
+    <a class="zurueck" href="/neuigkeiten"><Icon name="arrow-left" groesse="k" /> Alle Neuigkeiten</a>
+    <h1>{eintrag.titel}</h1>
+    <div class="meta"><span class="marker">{artLabel[eintrag.art]}</span><time datetime={eintrag.datum}>{datumLang(eintrag.datum!)}</time></div>
+    <div class="fliesstext" set:html={html} />
+  </article>
+</Grundlayout>

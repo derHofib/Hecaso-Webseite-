@@ -1,0 +1,302 @@
+---
+import Grundlayout from "../../layouts/Grundlayout.astro";
+import Icon from "../../components/Icon.astro";
+import Logo from "../../components/Logo.astro";
+import { preise, rechtstext } from "../../lib/inhalte";
+import "../../styles/buchen.css";
+
+const p = await preise();
+const [av, agb] = await Promise.all([rechtstext("avVertrag"), rechtstext("nutzungsbedingungen")]);
+const vertraegeFertig = !av.platzhalter && !agb.platzhalter;
+---
+<Grundlayout titel="hecaso buchen" beschreibung="hecaso in vier Schritten buchen: Träger, Verträge, Zahlung, Willkommen." aktiv="buchen">
+  <div class="w buchen" id="buchen" data-preis={p.preisJePlatzMonatlich ?? ""} data-rabatt={p.rabattJaehrlichProzent ?? 0} data-max={p.plaetzeHoechstens}>
+    <div class="vorschau-band" role="note">
+      <Icon name="construction" />
+      <div>
+        <b>Vorschau der Buchung.</b> Hier wird noch nichts bestellt und nichts bezahlt. Es fehlen noch Preise, Vertragstexte und die Anbindung an den Zahlungsdienst.
+        Für eine echte Anfrage schreiben Sie uns bitte über <a href="/#kontakt">„Vorführung anfragen“</a>.
+      </div>
+    </div>
+
+    <div class="b-kopf">
+      <h1>hecaso buchen</h1>
+      <p class="lead">Vier Schritte, ohne Kundenkonto auf dieser Seite. Ihren Zugang zu hecaso bekommen Sie danach per E-Mail.</p>
+    </div>
+
+    <ol class="b-fortschritt" aria-label="Fortschritt">
+      <li data-s="1" aria-current="step"><span>1</span> Ihr Träger</li>
+      <li data-s="2"><span>2</span> Verträge</li>
+      <li data-s="3"><span>3</span> Zahlung</li>
+      <li data-s="4"><span>4</span> Willkommen</li>
+    </ol>
+
+    <div class="fenster">
+      <div class="fk"><span class="marke"><Logo groesse={20} /> hecaso</span><span class="url"><Icon name="lock" groesse="k" /> hecaso.de/buchen</span></div>
+
+      <noscript><p class="b-fehler sichtbar">Für die Buchung wird JavaScript benötigt. Alternativ schreiben Sie uns über „Vorführung anfragen“.</p></noscript>
+
+      <form class="b-schritt" data-schritt="1" novalidate>
+        <h2>Ihr Träger</h2>
+        <p class="s">Diese Angaben stehen auf Ihrer Rechnung.</p>
+        <div class="feld"><label for="traeger">Name des Trägers</label><input id="traeger" name="traeger" required maxlength="120" autocomplete="organization" placeholder="z. B. Musterträger e.V." /></div>
+        <div class="zwei">
+          <div class="feld"><label for="person">Ansprechperson</label><input id="person" name="ansprechperson" required maxlength="120" autocomplete="name" /></div>
+          <div class="feld"><label for="email">E-Mail für den ersten Zugang</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
+        </div>
+        <div class="feld">
+          <label for="kennung">Träger-Kennung für die Anmeldung</label>
+          <div class="mit-zusatz"><input id="kennung" name="kennung" required maxlength="40" autocapitalize="none" spellcheck="false" aria-describedby="kennung-hinweis" /><small id="kennung-status" aria-live="polite"></small></div>
+          <p class="hinweis" id="kennung-hinweis">Damit melden sich alle aus Ihrem Träger an, z. B. „mustertraeger“. Kleinbuchstaben, Ziffern und Bindestriche.</p>
+        </div>
+        <fieldset class="anschrift">
+          <legend>Rechnungsanschrift</legend>
+          <div class="feld"><label for="strasse">Straße und Hausnummer</label><input id="strasse" name="strasse" required maxlength="120" autocomplete="street-address" /></div>
+          <div class="zwei schmal">
+            <div class="feld"><label for="plz">PLZ</label><input id="plz" name="plz" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" /></div>
+            <div class="feld"><label for="ort">Ort</label><input id="ort" name="ort" required maxlength="80" autocomplete="address-level2" /></div>
+          </div>
+        </fieldset>
+        <div class="zwei">
+          <div class="feld"><label for="plaetze">Plätze</label><input id="plaetze" name="plaetze" type="number" required min="1" max={p.plaetzeHoechstens} step="1" value="21" /></div>
+          <div class="feld"><label for="weise">Zahlweise</label><select id="weise" name="weise"><option value="jaehrlich">Jährlich</option><option value="monatlich">Monatlich</option></select></div>
+        </div>
+        <p class="b-fehler" role="alert"></p>
+        <button class="knopf p" type="submit">Weiter <Icon name="arrow-right" groesse="k" /></button>
+      </form>
+
+      <form class="b-schritt" data-schritt="2" novalidate hidden>
+        <h2>Verträge</h2>
+        <p class="s">Sie vertrauen uns Sozialdaten an. Deshalb gehört der Vertrag zur Auftragsverarbeitung zur Buchung dazu.</p>
+        {!vertraegeFertig && (
+          <p class="platzhalter-hinweis"><Icon name="triangle-alert" groesse="k" /> Die Vertragstexte sind noch Platzhalter. Vor dem Start werden sie von einer Fachanwältin geprüft eingefügt.</p>
+        )}
+        <label class="check"><input type="checkbox" name="av" required /><span>Ich habe den <a href="/av-vertrag" target="_blank">Vertrag zur Auftragsverarbeitung</a> (Art. 28 DSGVO){av.fassung && ` in der Fassung ${av.fassung}`} gelesen und schließe ihn für den Träger ab.</span></label>
+        <label class="check"><input type="checkbox" name="agb" required /><span>Ich akzeptiere die <a href="/nutzungsbedingungen" target="_blank">Nutzungsbedingungen</a>{agb.fassung && ` (Fassung ${agb.fassung})`} und bin berechtigt, für den Träger zu bestellen.</span></label>
+        <label class="check"><input type="checkbox" name="unternehmer" required /><span>Ich bestelle für einen Träger oder ein Unternehmen, nicht als Privatperson.</span></label>
+        <div class="feld"><label for="bestellt">Name und Funktion</label><input id="bestellt" name="bestelltVon" required maxlength="160" placeholder="z. B. Anna Berger, Geschäftsführung" /></div>
+        <div class="ueb">
+          <div><span data-anzeige="zeile">21 Plätze · jährlich</span><span data-anzeige="betrag"><span class="platzh klein">Preis folgt</span></span></div>
+          <div><span>Umsatzsteuer</span><span>wird berechnet</span></div>
+          <div class="g"><span>Erste Rechnung</span><span>nach Bestätigung</span></div>
+        </div>
+        <p class="b-fehler" role="alert"></p>
+        <div class="b-knoepfe">
+          <button class="knopf s" type="button" data-zurueck><Icon name="arrow-left" groesse="k" /> Zurück</button>
+          <button class="knopf p" type="submit">Weiter zur Zahlung <Icon name="arrow-right" groesse="k" /></button>
+        </div>
+      </form>
+
+      <div class="b-schritt" data-schritt="3" hidden>
+        <h2>Zahlung</h2>
+        <p class="s">Die Zahlung läuft über einen Zahlungsdienst. hecaso sieht keine Konto- oder Kartendaten.</p>
+        <div class="zahl" aria-hidden="true">
+          <div><Icon name="landmark" groesse="k" /> SEPA-Lastschrift<span>empfohlen</span></div>
+          <div><Icon name="credit-card" groesse="k" /> Karte<span>sofort</span></div>
+          <div><Icon name="receipt-text" groesse="k" /> Rechnung<span>Überweisung</span></div>
+        </div>
+        <div class="b-warte" data-anzeige="warte"><Icon name="loader-circle" groesse="k" class="dreht" /> Bestellung wird geprüft …</div>
+        <div class="platzhalter-hinweis" data-anzeige="nicht-angeschlossen" hidden>
+          <Icon name="construction" groesse="k" />
+          <div>
+            <b>Zahlungsdienst noch nicht angeschlossen.</b> An dieser Stelle geht es später auf die sichere Bezahlseite von Stripe (SEPA-Lastschrift, Karte oder Rechnung). Ihre Angaben wurden geprüft, aber nicht gespeichert und nicht weitergegeben.
+          </div>
+        </div>
+        <p class="b-fehler" role="alert"></p>
+        <div class="b-knoepfe">
+          <button class="knopf s" type="button" data-zurueck><Icon name="arrow-left" groesse="k" /> Zurück</button>
+          <button class="knopf p" type="button" data-vorschau-weiter hidden>Ablauf ohne Zahlung ansehen <Icon name="arrow-right" groesse="k" /></button>
+        </div>
+      </div>
+
+      <div class="b-schritt fertig" data-schritt="4" hidden>
+        <div class="gross"><Icon name="party-popper" /></div>
+        <h2>Willkommen bei hecaso!</h2>
+        <p class="s">So sieht der letzte Schritt aus. In der Vorschau passiert nichts davon wirklich.</p>
+        <ul class="laeuft">
+          <li><Icon name="circle-check" groesse="k" /> Zahlung bestätigt <span class="marker">Vorschau</span></li>
+          <li><Icon name="circle-check" groesse="k" /> <span>Träger „<b data-anzeige="kennung-fertig">mustertraeger</b>“ angelegt</span> <span class="marker">Vorschau</span></li>
+          <li><Icon name="mail" groesse="k" /> <span>Einladung an <b data-anzeige="email-fertig">…</b></span> <span class="marker a">Vorschau</span></li>
+        </ul>
+        <a class="knopf p" href="https://app.hecaso.de">Zur Anmeldung auf app.hecaso.de <Icon name="arrow-right" groesse="k" /></a>
+        <p class="hinw"><Icon name="receipt-text" groesse="k" /> Rechnung und AV-Vertrag kommen zusätzlich per E-Mail</p>
+      </div>
+    </div>
+  </div>
+</Grundlayout>
+
+<script>
+  import { kennungNormalisieren, kennungPruefen } from "../../lib/kennung";
+  import { betragJeZeitraum, euro, type Zahlweise } from "../../lib/preis";
+
+  const wurzel = document.getElementById("buchen")!;
+  const angaben = {
+    preisJePlatzMonatlich: wurzel.dataset.preis ? Number(wurzel.dataset.preis) : null,
+    rabattJaehrlichProzent: Number(wurzel.dataset.rabatt) || 0,
+    plaetzeHoechstens: Number(wurzel.dataset.max),
+  };
+  const schritte = [...wurzel.querySelectorAll<HTMLElement>(".b-schritt")];
+  const f1 = schritte[0] as HTMLFormElement;
+  const f2 = schritte[1] as HTMLFormElement;
+  const daten: Record<string, string | boolean> = {};
+
+  // Vorbelegung aus der Preisseite (?plaetze=…&weise=…)
+  const q = new URLSearchParams(location.search);
+  const qp = Number(q.get("plaetze"));
+  if (qp >= 1 && qp <= angaben.plaetzeHoechstens) (f1.elements.namedItem("plaetze") as HTMLInputElement).value = String(Math.round(qp));
+  if (q.get("weise") === "monatlich") (f1.elements.namedItem("weise") as HTMLSelectElement).value = "monatlich";
+
+  const zeigen = (n: number) => {
+    schritte.forEach((s) => (s.hidden = s.dataset.schritt !== String(n)));
+    wurzel.querySelectorAll<HTMLElement>(".b-fortschritt li").forEach((li) => {
+      const s = Number(li.dataset.s);
+      li.toggleAttribute("data-erledigt", s < n);
+      if (s === n) li.setAttribute("aria-current", "step");
+      else li.removeAttribute("aria-current");
+    });
+    const ziel = schritte[n - 1];
+    ziel.querySelector<HTMLElement>("h2")?.setAttribute("tabindex", "-1");
+    ziel.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+    wurzel.querySelector(".b-fortschritt")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const fehler = (form: HTMLElement, text: string) => {
+    const el = form.querySelector<HTMLElement>(".b-fehler")!;
+    el.textContent = text;
+    el.classList.toggle("sichtbar", !!text);
+  };
+
+  // Kennung: sofort normalisieren und prüfen, sobald man aufhört zu tippen.
+  const kennungFeld = f1.elements.namedItem("kennung") as HTMLInputElement;
+  const kennungStatus = document.getElementById("kennung-status")!;
+  const traegerFeld = f1.elements.namedItem("traeger") as HTMLInputElement;
+  let kennungAngefasst = false;
+  let kennungOk = false;
+  let warte: number | undefined;
+  const kennungAnzeigen = (zustand: "frei" | "fehler" | "pruefe" | "", text = "") => {
+    kennungStatus.dataset.zustand = zustand;
+    kennungStatus.textContent = text;
+  };
+  const kennungPruefenServer = async () => {
+    const lokal = kennungPruefen(kennungFeld.value);
+    if (!lokal.ok) {
+      kennungOk = false;
+      return kennungAnzeigen(kennungFeld.value ? "fehler" : "", kennungFeld.value ? lokal.hinweis : "");
+    }
+    kennungAnzeigen("pruefe", "wird geprüft …");
+    try {
+      const r = await fetch(`/api/kennung?k=${encodeURIComponent(lokal.kennung)}`);
+      const j = await r.json();
+      kennungOk = !!j.frei;
+      kennungAnzeigen(j.frei ? "frei" : "fehler", j.frei ? "frei" : j.hinweis);
+    } catch {
+      kennungOk = false;
+      kennungAnzeigen("fehler", "Prüfung gerade nicht möglich");
+    }
+  };
+  traegerFeld.addEventListener("input", () => {
+    if (!kennungAngefasst) {
+      kennungFeld.value = kennungNormalisieren(traegerFeld.value.replace(/\b(e\.?\s?v\.?|ggmbh|gmbh|ev)\b/gi, "")).slice(0, 40);
+      clearTimeout(warte);
+      warte = window.setTimeout(kennungPruefenServer, 400);
+    }
+  });
+  kennungFeld.addEventListener("input", () => {
+    kennungAngefasst = true;
+    clearTimeout(warte);
+    warte = window.setTimeout(kennungPruefenServer, 400);
+  });
+  kennungFeld.addEventListener("blur", () => {
+    kennungFeld.value = kennungNormalisieren(kennungFeld.value);
+  });
+
+  const formLesen = (form: HTMLFormElement) => {
+    for (const el of form.elements) {
+      const e = el as HTMLInputElement;
+      if (!e.name) continue;
+      daten[e.name] = e.type === "checkbox" ? e.checked : e.value.trim();
+    }
+  };
+
+  const uebersicht = () => {
+    const n = Number(daten.plaetze);
+    const weise = daten.weise as Zahlweise;
+    wurzel.querySelector('[data-anzeige="zeile"]')!.textContent = `${n} ${n === 1 ? "Platz" : "Plätze"} · ${weise === "jaehrlich" ? "jährlich" : "monatlich"}`;
+    const b = betragJeZeitraum(angaben, weise, n);
+    if (b != null) wurzel.querySelector('[data-anzeige="betrag"]')!.textContent = `${euro(b)} ${weise === "jaehrlich" ? "im Jahr" : "im Monat"}, netto`;
+  };
+
+  f1.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!f1.checkValidity()) {
+      fehler(f1, "Bitte alle Felder ausfüllen. Die PLZ hat fünf Ziffern.");
+      (f1.querySelector(":invalid") as HTMLElement | null)?.focus();
+      return;
+    }
+    if (!kennungOk) await kennungPruefenServer();
+    if (!kennungOk) {
+      fehler(f1, "Bitte eine freie Träger-Kennung wählen.");
+      kennungFeld.focus();
+      return;
+    }
+    fehler(f1, "");
+    formLesen(f1);
+    daten.kennung = kennungNormalisieren(String(daten.kennung));
+    uebersicht();
+    zeigen(2);
+  });
+
+  f2.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!f2.checkValidity()) {
+      fehler(f2, "Bitte alle drei Punkte bestätigen und Name und Funktion angeben.");
+      (f2.querySelector(":invalid") as HTMLElement | null)?.focus();
+      return;
+    }
+    fehler(f2, "");
+    formLesen(f2);
+    zeigen(3);
+    const s3 = schritte[2];
+    const warteEl = s3.querySelector<HTMLElement>('[data-anzeige="warte"]')!;
+    const nicht = s3.querySelector<HTMLElement>('[data-anzeige="nicht-angeschlossen"]')!;
+    const weiter = s3.querySelector<HTMLButtonElement>("[data-vorschau-weiter]")!;
+    warteEl.hidden = false;
+    nicht.hidden = true;
+    weiter.hidden = true;
+    fehler(s3, "");
+    try {
+      const r = await fetch("/api/buchung", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...daten, plaetze: Number(daten.plaetze) }),
+      });
+      const j = await r.json();
+      warteEl.hidden = true;
+      if (r.ok && j.weiterleitung) {
+        location.href = j.weiterleitung;
+        return;
+      }
+      if (r.ok && j.vorschau) {
+        nicht.hidden = false;
+        weiter.hidden = false;
+        return;
+      }
+      fehler(s3, j.fehler ?? "Die Bestellung konnte nicht geprüft werden.");
+    } catch {
+      warteEl.hidden = true;
+      fehler(s3, "Keine Verbindung. Bitte später noch einmal versuchen.");
+    }
+  });
+
+  schritte[2].querySelector("[data-vorschau-weiter]")!.addEventListener("click", () => {
+    wurzel.querySelector('[data-anzeige="kennung-fertig"]')!.textContent = String(daten.kennung);
+    wurzel.querySelector('[data-anzeige="email-fertig"]')!.textContent = String(daten.email);
+    zeigen(4);
+  });
+  wurzel.querySelectorAll("[data-zurueck]").forEach((k) =>
+    k.addEventListener("click", () => {
+      const jetzt = Number(k.closest<HTMLElement>(".b-schritt")!.dataset.schritt);
+      zeigen(jetzt - 1);
+    }),
+  );
+</script>

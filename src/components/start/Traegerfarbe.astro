@@ -1,0 +1,63 @@
+---
+import Icon from "../Icon.astro";
+/*
+ * Die Mini-Oberfläche färbt sich beim Scrollen um (data-schritt 0…3). Die
+ * Farben sind Beispiel-Trägerfarben, also Inhalt und keine Seitentokens.
+ * Ihre Kontraste misst scripts/kontrast.mjs trotzdem mit.
+ */
+const farben = [
+  { name: "Grün", modus: "hell", punkt: "#2d6a4f" },
+  { name: "Blau", modus: "hell", punkt: "#2f5b85" },
+  { name: "Gelb", modus: "dunkel", punkt: "#f2c46b" },
+  { name: "Grün", modus: "dunkel", punkt: "#8fd3b2" },
+];
+---
+<section class="abschnitt" aria-labelledby="farbe-titel">
+  <div class="w farben" data-szene="durchlauf" data-schritte="4" data-schritt="0">
+    <div data-zeigen>
+      <span class="ueber"><Icon name="palette" groesse="k" /> Ihr Erscheinungsbild</span>
+      <h2 id="farbe-titel">Ihr Träger. Ihre Farbe. Immer lesbar.</h2>
+      <p class="lead">Jeder Träger tritt unter eigener Adresse mit eigener Farbe und eigenem Logo auf, auch auf den PDF-Dokumenten. Welche Farbe Sie wählen: hecaso hält die Kontraste automatisch lesbar, hell wie dunkel.</p>
+      <div class="swatches" role="group" aria-label="Beispielfarben ansehen">
+        {farben.map((f, i) => (
+          <button type="button" data-farbe={i} aria-pressed={i === 0 ? "true" : "false"} style={`--punkt:${f.punkt}`}>
+            <span class="nur-vorleser">{f.name}, {f.modus}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="mini-huelle" data-zeigen>
+      <div class="mini" aria-hidden="true">
+        <div class="mk"><i></i> <span class="mk-name">{farben.map((f, i) => <span data-i={i}>{f.name} · {f.modus}</span>)}</span></div>
+        <div class="mini-app">
+          <div class="mini-seite">
+            <div class="nv an"><Icon name="layout-dashboard" groesse="k" /> Heute</div>
+            <div class="nv"><Icon name="message-circle" groesse="k" /> Nachrichten</div>
+            <div class="nv"><Icon name="users" groesse="k" /> Klienten</div>
+          </div>
+          <div class="mini-haupt">
+            <b>Heute im Haus</b>
+            <div class="zl"></div><div class="zl" style="width:70%"></div>
+            <div class="mini-karten"><span><small>Plätze belegt</small>18 / 21</span><span><small>HZL KW 48</small>0 / 0</span></div>
+            <span class="kn">+ Neu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Ein Klick auf eine Farbe hält die Vorschau fest, statt weiter dem Scrollen zu folgen.
+  document.querySelectorAll<HTMLElement>(".farben").forEach((el) => {
+    const knoepfe = el.querySelectorAll<HTMLButtonElement>("[data-farbe]");
+    const zeigen = () => knoepfe.forEach((k) => k.setAttribute("aria-pressed", String(k.dataset.farbe === el.dataset.schritt)));
+    knoepfe.forEach((k) =>
+      k.addEventListener("click", () => {
+        el.dataset.fest = "1";
+        el.dataset.schritt = k.dataset.farbe!;
+        zeigen();
+      }),
+    );
+    new MutationObserver(zeigen).observe(el, { attributes: true, attributeFilter: ["data-schritt"] });
+  });
+</script>

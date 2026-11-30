@@ -1,0 +1,142 @@
+---
+import Grundlayout from "../layouts/Grundlayout.astro";
+import Icon from "../components/Icon.astro";
+import { preise } from "../lib/inhalte";
+import { vorfuehrungLink } from "../lib/kontakt";
+import "../styles/preise.css";
+
+const p = await preise();
+const preisBekannt = p.preisJePlatzMonatlich != null;
+const start = Math.min(21, p.plaetzeHoechstens);
+const enthalten = [
+  "Klientenakte, Hilfeplan, Verlauf",
+  "Belegung, Zimmer, Grundriss",
+  "Kassenbuch und HZL mit Unterschrift",
+  "Formulare und PDF-Designer",
+  "Kalender, Aufgaben, Chat",
+  "Zugang für Klient:innen",
+  "Trägerfarbe und eigenes Logo",
+  "Updates und Support inklusive",
+];
+---
+<Grundlayout titel="Preise – hecaso" beschreibung="Ein Preis je Platz und Monat, alle Funktionen inklusive. Ihr ganzes Team arbeitet ohne Aufpreis mit." aktiv="preise">
+  <div class="w" id="preise" data-preis={p.preisJePlatzMonatlich ?? ""} data-rabatt={p.rabattJaehrlichProzent ?? 0} data-max={p.plaetzeHoechstens}>
+    <div class="preiskopf">
+      <span class="ueber"><Icon name="tag" groesse="k" /> Preise</span>
+      <h1>Ein Preis je Platz. Alles drin.</h1>
+      <p class="lead">Sie zahlen für die Plätze, die Sie betreuen, nicht für Module oder Köpfe. Ihr ganzes Team arbeitet ohne Aufpreis mit.</p>
+      <div class="umsch" role="radiogroup" aria-label="Zahlweise">
+        <span class="umsch-schieber" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="false" data-weise="monatlich">Monatlich</button>
+        <button type="button" role="radio" aria-checked="true" data-weise="jaehrlich">Jährlich {p.rabattJaehrlichProzent ? <i>−{p.rabattJaehrlichProzent} %</i> : <i>günstiger</i>}</button>
+      </div>
+    </div>
+
+    <div class="tarife">
+      <section class="tarif" aria-labelledby="tarif-titel">
+        <span class="marker band2"><Icon name="sparkles" groesse="k" /> Für die meisten Träger</span>
+        <h2 id="tarif-titel">hecaso</h2>
+        <p class="sub">Alle Funktionen, alle Standorte, beliebig viele Mitarbeitende.</p>
+        <div class="preiszeile">
+          {preisBekannt ? <b class="betrag-gross" data-anzeige="je-platz">–</b> : <span class="platzh gross">Preis folgt</span>}
+          <small>je Platz und Monat, zzgl. USt.</small>
+        </div>
+        <div class="regler">
+          <label class="rz" for="plaetze"><span>Wie viele Plätze betreuen Sie?</span><output for="plaetze" data-anzeige="plaetze">{start}</output></label>
+          <input id="plaetze" type="range" min="1" max={p.plaetzeHoechstens} value={start} step="1" style={`--anteil:${((start - 1) / (p.plaetzeHoechstens - 1)) * 100}%`} />
+          <div class="skala" aria-hidden="true"><span>1</span><span>{Math.round(p.plaetzeHoechstens / 2)}</span><span>{p.plaetzeHoechstens}</span></div>
+          <div class="summe">
+            <span data-anzeige="summe-text">Ihr Beitrag, jährlich abgerechnet</span>
+            {preisBekannt ? <b data-anzeige="summe">–</b> : <span class="platzh">Preis folgt</span>}
+          </div>
+        </div>
+        <ul class="alles">{enthalten.map((x) => <li><Icon name="circle-check" groesse="k" /> {x}</li>)}</ul>
+        <a class="knopf p" href={`/buchen?plaetze=${start}&weise=jaehrlich`} data-buchen>Jetzt buchen <Icon name="arrow-right" groesse="k" /></a>
+        <p class="fein">Plätze jederzeit in hecaso anpassen</p>
+      </section>
+
+      <section class="tarif ver" aria-labelledby="verbund-titel">
+        <span class="ueber"><Icon name="building-2" groesse="k" /> Verbund</span>
+        <h2 id="verbund-titel">Für große Träger</h2>
+        <p class="sub">Ab mehr als {p.plaetzeHoechstens} Plätzen oder mit besonderen Anforderungen.</p>
+        <div class="preiszeile"><b class="betrag-gross">Auf Anfrage</b></div>
+        <ul class="alles">
+          {["Eigene Adresse, z. B. akte.ihr-traeger.de", "Einführung vor Ort und Schulungen", "Individueller Vertrag zur Auftragsverarbeitung", "Kauf auf Rechnung mit Bestellnummer", "Ansprechperson für Ihren Träger"].map((x) => <li><Icon name="circle-check" groesse="k" /> {x}</li>)}
+        </ul>
+        <a class="knopf s" href={vorfuehrungLink}><Icon name="calendar-check" groesse="k" /> Gespräch vereinbaren</a>
+      </section>
+    </div>
+
+    <ul class="vertrauen">
+      <li><div class="sym"><Icon name="file-pen-line" /></div><div>AV-Vertrag inklusive<span>bei der Buchung bestätigen</span></div></li>
+      <li><div class="sym b"><Icon name="landmark" /></div><div>SEPA, Karte, Rechnung<span>wie es Ihre Buchhaltung braucht</span></div></li>
+      <li><div class="sym a"><Icon name="receipt-text" /></div><div>Rechnung per E-Mail<span>mit USt., jederzeit abrufbar</span></div></li>
+      <li><div class="sym c"><Icon name="download" /></div><div>Ihre Daten bleiben Ihre<span>Export bei Kündigung</span></div></li>
+    </ul>
+    {p.hinweis && <p class="preis-hinweis"><span class="platzh klein">Entwurf</span> {p.hinweis}</p>}
+  </div>
+</Grundlayout>
+
+<script>
+  import { betragJeZeitraum, preisJePlatz, euro, type Zahlweise } from "../lib/preis";
+
+  const wurzel = document.getElementById("preise")!;
+  const angaben = {
+    preisJePlatzMonatlich: wurzel.dataset.preis ? Number(wurzel.dataset.preis) : null,
+    rabattJaehrlichProzent: Number(wurzel.dataset.rabatt) || 0,
+    plaetzeHoechstens: Number(wurzel.dataset.max),
+  };
+  const regler = wurzel.querySelector<HTMLInputElement>("#plaetze")!;
+  const umsch = wurzel.querySelector<HTMLElement>(".umsch")!;
+  const knoepfe = umsch.querySelectorAll<HTMLButtonElement>("[data-weise]");
+  const zeige = (name: string) => wurzel.querySelector<HTMLElement>(`[data-anzeige="${name}"]`);
+  let weise: Zahlweise = "jaehrlich";
+
+  // Zahlen „rollen“ kurz zum neuen Wert, statt hart umzuspringen.
+  const rollen = (el: HTMLElement | null, ziel: number) => {
+    if (!el) return;
+    const von = Number(el.dataset.wert ?? ziel);
+    el.dataset.wert = String(ziel);
+    if (!document.documentElement.classList.contains("bewegt") || von === ziel) {
+      el.textContent = euro(ziel);
+      return;
+    }
+    const t0 = performance.now();
+    const schritt = (t: number) => {
+      const f = Math.min(1, (t - t0) / 350);
+      const e = 1 - Math.pow(1 - f, 3);
+      el.textContent = euro(von + (ziel - von) * e);
+      if (f < 1 && el.dataset.wert === String(ziel)) requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  };
+
+  const aktualisieren = () => {
+    const n = Number(regler.value);
+    regler.style.setProperty("--anteil", `${((n - 1) / (angaben.plaetzeHoechstens - 1)) * 100}%`);
+    zeige("plaetze")!.textContent = String(n);
+    zeige("summe-text")!.textContent = weise === "jaehrlich" ? "Ihr Beitrag, jährlich abgerechnet" : "Ihr Beitrag im Monat";
+    const je = preisJePlatz(angaben, weise);
+    const summe = betragJeZeitraum(angaben, weise, n);
+    if (je != null) rollen(zeige("je-platz"), je);
+    if (summe != null) rollen(zeige("summe"), summe);
+    umsch.dataset.weise = weise;
+    knoepfe.forEach((k) => k.setAttribute("aria-checked", String(k.dataset.weise === weise)));
+    wurzel.querySelector<HTMLAnchorElement>("[data-buchen]")!.href = `/buchen?plaetze=${n}&weise=${weise}`;
+  };
+  regler.addEventListener("input", aktualisieren);
+  knoepfe.forEach((k) =>
+    k.addEventListener("click", () => {
+      weise = k.dataset.weise as Zahlweise;
+      aktualisieren();
+    }),
+  );
+  umsch.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      weise = weise === "jaehrlich" ? "monatlich" : "jaehrlich";
+      aktualisieren();
+      umsch.querySelector<HTMLButtonElement>(`[data-weise="${weise}"]`)!.focus();
+    }
+  });
+  aktualisieren();
+</script>
