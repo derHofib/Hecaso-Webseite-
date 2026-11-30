@@ -1,0 +1,23 @@
+---
+import Icon from "../Icon.astro";
+import { fragen } from "../../lib/inhalte";
+const liste = await fragen();
+---
+{liste.length > 0 && (
+  <section class="abschnitt" id="fragen" aria-labelledby="fragen-titel">
+    <div class="w">
+      <div class="kopfz" data-zeigen>
+        <span class="ueber"><Icon name="message-circle-question" groesse="k" /> Häufige Fragen</span>
+        <h2 id="fragen-titel">Gut zu wissen.</h2>
+      </div>
+      <div class="faq">
+        {liste.map((f, i) => (
+          <details class="frage" data-zeigen open={i === 0}>
+            <summary>{f.frage}<Icon name="plus" groesse="k" /></summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

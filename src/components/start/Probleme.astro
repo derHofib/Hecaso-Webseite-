@@ -1,0 +1,72 @@
+---
+import Icon from "../Icon.astro";
+
+// Lage der Zettel relativ zur Bühnenmitte, und ihre Schräglage.
+const zettel = [
+  { t: "Telefonnotiz", z: "Amt zurückrufen!", x: "-34vw", y: "-21vh", r: -14 },
+  { t: "Übergabe Nacht", z: "S. B. unruhig", x: "-13vw", y: "-29vh", r: 9 },
+  { t: "Quittung", z: "60,00 € bar", x: "25vw", y: "-25vh", r: -7 },
+  { t: "Belegung.xlsx", z: "Zi. 101 – ?", x: "35vw", y: "5vh", r: 12 },
+  { t: "Hilfeplan", z: "Fortschreibung?", x: "-31vw", y: "17vh", r: 6 },
+  { t: "Kostenübern.", z: "läuft aus 31.12.", x: "20vw", y: "27vh", r: -10 },
+  { t: "Bericht", z: "Einkauf, gekocht", x: "6vw", y: "-33vh", r: 4 },
+  { t: "Post-it", z: "Arzttermin Do", x: "-9vw", y: "29vh", r: -5 },
+];
+
+const probleme = [
+  { sym: "folder-open", c: "a", titel: "Akten an fünf Orten", text: "Stammdaten im Ordner, Berichte in Word, Telefonnotizen auf dem Block. Wer etwas sucht, sucht lange.", loes: "Eine Klientenakte mit Verlauf, Berichten, Hilfeplan und Finanzen." },
+  { sym: "table", c: "b", titel: "Belegung als Tabelle", text: "Wer zieht wann ein, welches Zimmer wird frei? Die Liste ist so aktuell wie die letzte Person, die daran gedacht hat.", loes: "Zimmerstatus ergibt sich automatisch aus der Belegung." },
+  { sym: "wallet", c: "c", titel: "Barkasse mit Quittungsblock", text: "Auszahlungen an Klient:innen werden von Hand quittiert, gerechnet und am Monatsende mühsam abgeschlossen.", loes: "Digitales Kassenbuch mit Unterschrift und Monatsabschluss als PDF." },
+  { sym: "message-circle-warning", c: "v", titel: "Team-Absprachen im privaten Messenger", text: "Schnell, praktisch und für Sozialdaten nicht gedacht. Und niemand weiß, auf welchem Handy was liegt.", loes: "Eigener Chat im Träger, mit Löschfristen und ohne private Nummern." },
+  { sym: "calendar-x", c: "a", titel: "Fristen, die keiner sieht", text: "Eine Kostenübernahme läuft aus, eine Hilfeplan-Fortschreibung ist fällig. Aufgefallen ist es erst, als es zu spät war.", loes: "Erinnerungen 90, 60 und 30 Tage vorher, direkt als Aufgabe." },
+  { sym: "repeat", c: "b", titel: "Übergabe zwischen Diensten", text: "Was ist heute passiert, was muss der Nachtdienst wissen? Die Antwort steht irgendwo, nur nicht dort, wo man zuerst schaut.", loes: "„Heute im Haus“ zeigt jedem Dienst, was jetzt ansteht." },
+];
+---
+<section class="abschnitt" id="probleme" aria-labelledby="probleme-titel">
+  <div class="w kopfz" data-zeigen>
+    <span class="ueber"><Icon name="circle-help" groesse="k" /> Kennen Sie das?</span>
+    <h2 id="probleme-titel">Gute Betreuung scheitert selten am Willen. Oft an Ordnern, Listen und Zetteln.</h2>
+    <p class="lead">In vielen Einrichtungen liegt das Wissen über einen Menschen verteilt: im Ordner im Büro, in einer Tabelle, im Übergabebuch und im Kopf der Kollegin, die heute frei hat.</p>
+  </div>
+
+  <!-- Erinnerungsmoment: verstreute Zettel fliegen beim Scrollen zur Akte zusammen. -->
+  <div class="zettel" data-szene="stehend">
+    <div class="z-buehne">
+      <div class="z-text-a" aria-hidden="true">
+        <p class="z-gross">Zettel, Listen, Notizen.</p>
+        <p class="lead">Alles wichtig. Nichts an einem Ort.</p>
+      </div>
+      {zettel.map((z) => (
+        <div class="zt" aria-hidden="true" style={`--x:${z.x};--y:${z.y};--r:${z.r}deg`}>
+          <b>{z.t}</b>{z.z}<i></i><i style="width:60%"></i>
+        </div>
+      ))}
+      <div class="z-ziel">
+        <p class="z-text-b"><span class="z-gross">… in eine Akte.</span><span class="lead">Ein Mensch, eine Akte, vollständig.</span></p>
+        <div class="akte" role="img" aria-label="Beispiel einer Klientenakte in hecaso: Telefonat mit dem Amt, Erinnerung an die Kostenübernahme und eine HZL-Auszahlung an einem Ort">
+          <div class="kz">
+            <div class="av">SB</div>
+            <div><b class="name">Sophie Bergmann</b><span>Zimmer 101 · Haus am Park</span></div>
+          </div>
+          <div class="reiter"><span class="an">Überblick</span><span>Verlauf</span><span>Dokumentation</span><span>Hilfeplan</span><span>Finanzen</span></div>
+          <div class="ez"><span class="sym"><Icon name="phone" groesse="k" /></span><div><b>Telefonat mit dem Amt</b><span>Rückruf erledigt · 27.11.</span></div></div>
+          <div class="ez"><span class="sym c"><Icon name="bell-ring" groesse="k" /></span><div><b>Kostenübernahme endet 31.12.</b><span>Aufgabe angelegt</span></div></div>
+          <div class="ez"><span class="sym a"><Icon name="wallet" groesse="k" /></span><div><b>HZL 60,00 € ausgezahlt</b><span>mit Unterschrift · Beleg 0412</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w">
+    <div class="raster">
+      {probleme.map((p, i) => (
+        <article class="karte problem" data-zeigen style={`--v:${i % 3}`}>
+          <div class={`sym gr ${p.c}`}><Icon name={p.sym} groesse="g" /></div>
+          <h3>{p.titel}</h3>
+          <p>{p.text}</p>
+          <p class="loes"><Icon name="arrow-right" groesse="k" /> {p.loes}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+---
+import "../styles/tokens.css";
+import "../styles/basis.css";
+import "../styles/bewegung.css";
+import Icon from "../components/Icon.astro";
+import Logo from "../components/Logo.astro";
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+  aktiv?: "preise" | "neuigkeiten" | "buchen";
+}
+const {
+  titel,
+  beschreibung = "hecaso ist die Fallverwaltung für Betreutes Wohnen: Klientenakte, Belegung, Dokumentation, Kassenbuch und Teamabsprachen an einem Ort, mit dem Sozialdatenschutz als Grundlage.",
+  aktiv,
+} = Astro.props;
+const start = Astro.url.pathname === "/";
+// Auf Unterseiten zeigen die Anker auf die Startseite.
+const a = (anker: string) => (start ? `#${anker}` : `/#${anker}`);
+const links = [
+  { href: a("funktionen"), text: "Funktionen" },
+  { href: a("fuer-wen"), text: "Für wen" },
+  { href: a("datenschutz"), text: "Datenschutz" },
+  { href: a("einfuehrung"), text: "Einführung" },
+  { href: "/preise", text: "Preise", aktiv: aktiv === "preise" },
+  { href: "/neuigkeiten", text: "Neuigkeiten", aktiv: aktiv === "neuigkeiten" },
+];
+const kanonisch = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="canonical" href={kanonisch} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="alternate" type="application/rss+xml" title="hecaso Neuigkeiten" href="/neuigkeiten/rss.xml" />
+    <script is:inline>
+      // Vor dem ersten Bild: gewähltes Thema setzen (sonst blitzt es hell auf)
+      // und Bewegung nur einschalten, wenn JavaScript läuft und niemand
+      // „Bewegung reduzieren“ eingestellt hat. Ohne die Klasse steht die
+      // ganze Seite fertig und lesbar da.
+      try {
+        var t = localStorage.getItem("hecaso-thema");
+        if (t === "hell" || t === "dunkel") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("bewegt");
+    </script>
+  </head>
+  <body>
+    <a class="ueberspringen" href="#inhalt">Zum Inhalt springen</a>
+    <header class="navi">
+      <div class="w">
+        <div class="leiste">
+          <a class="marke" href="/" aria-label="hecaso, zur Startseite"><Logo /> hecaso</a>
+          <nav class="links" aria-label="Hauptnavigation">
+            {links.map((l) => <a href={l.href} aria-current={l.aktiv ? "page" : undefined}>{l.text}</a>)}
+          </nav>
+          <div class="rechts">
+            <a class="anm" href="https://app.hecaso.de">Anmelden</a>
+            <a class="knopf p kl" href="/preise">hecaso buchen</a>
+            <button class="rund burger" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü">
+              <Icon name="menu" groesse="k" />
+            </button>
+          </div>
+        </div>
+        <nav class="menue" id="menue" aria-label="Menü">
+          {links.map((l) => <a href={l.href}>{l.text}</a>)}
+          <a href="https://app.hecaso.de">Anmelden</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="fuss">
+      <div class="w">
+        <a class="marke" style="font-size:21px" href="/"><Logo groesse={24} /> hecaso</a>
+        <span>Fallverwaltung für soziale Wohnangebote</span>
+        <div class="fl">
+          <a href="/neuigkeiten">Neuigkeiten</a>
+          <a href="/impressum">Impressum</a>
+          <a href="/datenschutz">Datenschutz</a>
+          <a href="/nutzungsbedingungen">Nutzungsbedingungen</a>
+          <a href="https://app.hecaso.de">Anmelden</a>
+        </div>
+        <div class="thema" role="group" aria-label="Darstellung">
+          <button type="button" data-thema="system" aria-pressed="true" title="Wie das Gerät"><Icon name="monitor" groesse="k" /><span class="nur-vorleser">Wie das Gerät</span></button>
+          <button type="button" data-thema="hell" aria-pressed="false" title="Hell"><Icon name="sun" groesse="k" /><span class="nur-vorleser">Hell</span></button>
+          <button type="button" data-thema="dunkel" aria-pressed="false" title="Dunkel"><Icon name="moon" groesse="k" /><span class="nur-vorleser">Dunkel</span></button>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import "../scripts/bewegung";
+
+      const burger = document.querySelector<HTMLButtonElement>(".burger");
+      const menue = document.getElementById("menue");
+      burger?.addEventListener("click", () => {
+        const offen = burger.getAttribute("aria-expanded") === "true";
+        burger.setAttribute("aria-expanded", String(!offen));
+        menue?.toggleAttribute("data-offen", !offen);
+      });
+      menue?.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a")) {
+          burger?.setAttribute("aria-expanded", "false");
+          menue.removeAttribute("data-offen");
+        }
+      });
+
+      const knoepfe = document.querySelectorAll<HTMLButtonElement>("[data-thema]");
+      const zeigen = (wahl: string) => knoepfe.forEach((k) => k.setAttribute("aria-pressed", String(k.dataset.thema === wahl)));
+      zeigen(document.documentElement.dataset.theme ?? "system");
+      knoepfe.forEach((k) =>
+        k.addEventListener("click", () => {
+          const wahl = k.dataset.thema!;
+          if (wahl === "system") delete document.documentElement.dataset.theme;
+          else document.documentElement.dataset.theme = wahl;
+          try {
+            if (wahl === "system") localStorage.removeItem("hecaso-thema");
+            else localStorage.setItem("hecaso-thema", wahl);
+          } catch {}
+          zeigen(wahl);
+        }),
+      );
+    </script>
+  </body>
+</html>

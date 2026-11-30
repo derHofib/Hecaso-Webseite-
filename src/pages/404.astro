@@ -1,0 +1,13 @@
+---
+import Grundlayout from "../layouts/Grundlayout.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/text.css";
+---
+<Grundlayout titel="Seite nicht gefunden – hecaso">
+  <div class="w textseite" style="text-align:center; padding-top:60px">
+    <span class="ueber"><Icon name="circle-help" groesse="k" /> 404</span>
+    <h1>Diese Seite gibt es nicht.</h1>
+    <p class="lead" style="margin:0 auto">Vielleicht hat sich die Adresse geändert. Auf der Startseite finden Sie alles Wichtige.</p>
+    <p style="margin-top:28px"><a class="knopf p" href="/">Zur Startseite <Icon name="arrow-right" groesse="k" /></a></p>
+  </div>
+</Grundlayout>

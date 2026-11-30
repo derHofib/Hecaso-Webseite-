@@ -1,0 +1,68 @@
+/*
+ * Bewegungsregeln. Alles hier greift nur unter html.bewegt (JavaScript an,
+ * „Bewegung reduzieren“ aus). Ohne diese Klasse steht jedes Element in
+ * seinem Endzustand: die Seite ist dann ganz normal lesbar.
+ *
+ * Bewegt werden ausschließlich opacity und transform, damit es auch auf
+ * älteren Dienst-Handys flüssig läuft (kein Layout, kein Neuzeichnen).
+ */
+
+html.bewegt [data-zeigen] {
+  transition:
+    opacity var(--dauer) var(--kurve),
+    transform var(--dauer) var(--kurve);
+  transition-delay: calc(var(--v, 0) * 90ms);
+}
+html.bewegt [data-zeigen]:not(.sichtbar) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@keyframes aufsteigen {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+@keyframes aufrichten {
+  from {
+    opacity: 0.3;
+    transform: perspective(1400px) rotateX(24deg) translateY(60px) scale(0.94);
+  }
+}
+@keyframes hereingleiten {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+}
+@keyframes aufploppen {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+}
+@keyframes einblenden {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes treiben {
+  to {
+    transform: translate3d(-3vw, 2vh, 0) scale(1.06);
+  }
+}
+@keyframes zeichnen {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes einrasten {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}

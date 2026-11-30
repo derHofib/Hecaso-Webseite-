@@ -1,0 +1,29 @@
+---
+import Grundlayout from "../../layouts/Grundlayout.astro";
+import Icon from "../../components/Icon.astro";
+import { neuigkeiten, datumLang, artLabel } from "../../lib/inhalte";
+import "../../styles/text.css";
+const liste = await neuigkeiten();
+---
+<Grundlayout titel="Neuigkeiten – hecaso" beschreibung="Was sich in hecaso tut: neue Funktionen, Verbesserungen und Hinweise." aktiv="neuigkeiten">
+  <div class="w textseite">
+    <span class="ueber"><Icon name="newspaper" groesse="k" /> Neuigkeiten</span>
+    <h1>Was sich in hecaso tut.</h1>
+    <p class="lead">Neue Funktionen, Verbesserungen und Hinweise. Viele davon gehen auf Rückmeldungen aus dem Alltag zurück.</p>
+    {liste.length === 0 ? (
+      <p class="leer">Noch keine Beiträge.</p>
+    ) : (
+      <div class="neu-uebersicht">
+        {liste.map((n, i) => (
+          <a class="karte neu-zeile" href={`/neuigkeiten/${n.slug}`} data-zeigen style={`--v:${i % 3}`}>
+            <span class="marker">{artLabel[n.entry.art]}</span>
+            <b>{n.entry.titel}</b>
+            <p>{n.entry.kurz}</p>
+            <time datetime={n.entry.datum}>{datumLang(n.entry.datum!)}</time>
+          </a>
+        ))}
+      </div>
+    )}
+    <p class="leer"><a class="knopf s kl" href="/neuigkeiten/rss.xml"><Icon name="rss" groesse="k" /> Als Feed abonnieren</a></p>
+  </div>
+</Grundlayout>

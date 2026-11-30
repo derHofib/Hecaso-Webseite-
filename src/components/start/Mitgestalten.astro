@@ -1,0 +1,47 @@
+---
+import Icon from "../Icon.astro";
+const schritte = [
+  ["Buchen", "Plätze wählen, Vertrag zur Auftragsverarbeitung bestätigen, bezahlen. Alles online."],
+  ["Einrichten", "Ihr Zugang kommt per E-Mail. Ein Assistent führt durch Standorte, Zimmer und Farbe."],
+  ["Team einladen", "Kolleg:innen bekommen eine Einladung, Rollen und Rechte legen Sie fest."],
+  ["Loslegen", "Sie arbeiten, wir hören zu. Auf Wunsch mit Einführung per Video oder vor Ort."],
+];
+---
+<section class="abschnitt" id="einfuehrung" aria-labelledby="einf-titel">
+  <div class="w">
+    <div class="mitg">
+      <article class="karte" data-zeigen>
+        <span class="ueber"><Icon name="sprout" groesse="k" /> Mitgestalten</span>
+        <h3>Gebaut mit den Menschen, die damit arbeiten.</h3>
+        <p>hecaso entsteht im Alltag des Betreuten Wohnens, zusammen mit einem ersten Träger der Wohlfahrtspflege. Ideen und Fehler melden Sie direkt aus der App. Ihre Leitung entscheidet, was an uns geht, und Sie sehen, was daraus wird.</p>
+        <div class="melde">
+          <div class="melde-kopf">So sieht eine Meldung aus (Beispiele)</div>
+          <div class="z"><Icon name="lightbulb" groesse="k" /> Termin direkt als Stunden buchen <span class="marker">umgesetzt</span></div>
+          <div class="z"><Icon name="bug" groesse="k" /> Datum im Bericht verrutscht <span class="marker">umgesetzt</span></div>
+          <div class="z"><Icon name="lightbulb" groesse="k" /> Smileys als Reaktion im Chat <span class="marker">umgesetzt</span></div>
+        </div>
+      </article>
+      <article class="karte unterwegs" data-zeigen style="--v:1">
+        <span class="ueber"><Icon name="smartphone" groesse="k" /> Unterwegs</span>
+        <h3>Am Handy dabei. Bald auch als App.</h3>
+        <p>hecaso läuft heute schon im Browser auf Rechner, Tablet und Handy und lässt sich wie eine App installieren. Eine eigene iPhone-App mit Mitteilungen für neue Nachrichten ist in Arbeit.</p>
+        <div class="marker-reihe"><span class="marker"><Icon name="check" groesse="k" /> Browser</span><span class="marker"><Icon name="check" groesse="k" /> Als App installierbar</span><span class="marker a"><Icon name="hourglass" groesse="k" /> iPhone-App in Arbeit</span></div>
+      </article>
+    </div>
+
+    <div class="kopfz einf-kopf" data-zeigen>
+      <span class="ueber"><Icon name="route" groesse="k" /> Einführung</span>
+      <h2 id="einf-titel">In vier Schritten startklar.</h2>
+      <p class="lead">Kein Großprojekt. Buchen, einrichten, loslegen. Wir bleiben ansprechbar.</p>
+    </div>
+    <ol class="schritte">
+      {schritte.map(([t, p], i) => (
+        <li class="schritt karte" data-zeigen style={`--v:${i}`}>
+          <div class="nr" aria-hidden="true">{i + 1}</div>
+          <b>{t}</b>
+          <p>{p}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

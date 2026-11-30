@@ -1,0 +1,25 @@
+---
+import Icon from "../Icon.astro";
+const kacheln = [
+  ["bed-double", "", "Zimmer und Belegung", "Zeitleiste, Grundriss, Warteliste und geplante Ein- und Auszüge."],
+  ["notebook-pen", "b", "Tagesberichte", "Mit Schlagworten, Anhängen und Änderungshistorie."],
+  ["target", "c", "Hilfeplan", "Ziele festhalten, Fortschritt dokumentieren, an Fortschreibung erinnern."],
+  ["clock", "a", "Betreuungsstunden", "Nach Leistungsart buchen und je Zeitraum summieren."],
+  ["list-todo", "v", "Aufgaben", "Persönlich oder für den Standort, mit Fälligkeit und Priorität."],
+  ["network", "", "Organigramm und Rechte", "Einheiten, Positionen und eine frei einstellbare Rechte-Matrix."],
+  ["user-round-check", "b", "Vertretung", "Beantragen, nach Vier-Augen-Prinzip genehmigen, widerrufen."],
+  ["smartphone", "c", "Zugang für Klient:innen", "Schlanke Oberfläche für Nachrichten und eigene Termine."],
+];
+---
+<div class="w">
+  <h3 class="kacheln-titel" data-zeigen>Und alles, was sonst dazugehört</h3>
+  <ul class="kacheln">
+    {kacheln.map(([sym, c, t, p], i) => (
+      <li class="kachel" data-zeigen style={`--v:${i % 4}`}>
+        <div class={`sym ${c}`}><Icon name={sym} /></div>
+        <b>{t}</b>
+        <p>{p}</p>
+      </li>
+    ))}
+  </ul>
+</div>

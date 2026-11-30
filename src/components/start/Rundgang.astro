@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import Icon from "../Icon.astro";
+import heute from "../../assets/app/umgesetzt-1-heute-hell.jpg";
+import akte from "../../assets/app/umgesetzt-2-klientenakte-hell.jpg";
+import chat from "../../assets/app/umgesetzt-5-chat-dunkel.jpg";
+
+const bildBreiten = [640, 1000, 1440, 2000];
+const bildGroesse = "(max-width: 700px) 92vw, 980px";
+---
+<section class="abschnitt" id="funktionen" aria-labelledby="funktionen-titel">
+  <div class="w kopfz" data-zeigen>
+    <span class="ueber"><Icon name="layout-grid" groesse="k" /> Ein Ort für den ganzen Alltag</span>
+    <h2 id="funktionen-titel">Alles, was im Haus passiert. Übersichtlich an einer Stelle.</h2>
+    <p class="lead">hecaso folgt dem Tagesablauf in der Einrichtung, nicht der Logik einer Verwaltungssoftware. Sie öffnen die App und sehen zuerst, was heute zu tun ist.</p>
+  </div>
+
+  <!--
+    Rundgang: Beim Scrollen bleibt ein Gerät stehen, Bild und Text blenden
+    über. Ohne Bewegung (oder ohne JavaScript) stehen dieselben fünf Schritte
+    als ganz normale Bild-Text-Blöcke untereinander.
+  -->
+  <div class="rundgang" data-szene="stehend" data-schritte="5" data-schritt="0">
+    <div class="rg-buehne">
+      <div class="rg-grund" aria-hidden="true"></div>
+      <p class="rg-titel" aria-hidden="true">Ein Rundgang durch hecaso</p>
+      <ol class="rg-punkte" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+
+      <article class="rg-schritt" data-i="0">
+        <div class="rg-text">
+          <span class="ueber"><Icon name="sun" groesse="k" /> Heute im Haus</span>
+          <h3>Der Dienst beginnt mit einem Blick.</h3>
+          <p>Fällige Aufgaben, offene Auszahlungen, fehlende Tagesberichte, Termine und freie Zimmer. Jede Person ordnet die Startseite so, wie sie arbeitet.</p>
+          <ul class="haken nur-statisch">
+            <li><Icon name="circle-check" groesse="k" /> Zu erledigen mit Direkt-Knopf: Erledigen, Auszahlen, Schreiben</li>
+            <li><Icon name="circle-check" groesse="k" /> Auslastung und freie Plätze auf einen Blick</li>
+            <li><Icon name="circle-check" groesse="k" /> Schnell zu allem mit Strg/⌘ + K</li>
+          </ul>
+        </div>
+        <div class="rg-bild geraet"><div class="schirm">
+          <Image src={heute} widths={bildBreiten} sizes={bildGroesse} alt="Startseite „Heute im Haus“: Auslastung 86 Prozent, 18 von 21 Plätzen belegt, darunter die Aufgaben für heute" />
+        </div></div>
+      </article>
+
+      <article class="rg-schritt" data-i="1">
+        <div class="rg-text">
+          <span class="ueber"><Icon name="folder-heart" groesse="k" /> Klientenakte</span>
+          <h3>Ein Mensch, eine Akte. Vollständig und nachvollziehbar.</h3>
+          <p>Überblick, Verlauf, Dokumentation, Hilfeplan, Finanzen und Stammdaten in Reitern. Jede Korrektur bleibt mit Historie sichtbar, damit Sie gegenüber Ämtern belegen können, was wann passiert ist.</p>
+          <ul class="haken nur-statisch">
+            <li><Icon name="circle-check" groesse="k" /> Verlauf mit Notizen, Telefonaten und Gesprächen</li>
+            <li><Icon name="circle-check" groesse="k" /> Hilfeplan mit Zielen und Fortschritt</li>
+            <li><Icon name="circle-check" groesse="k" /> Kostenübernahmen, Rechnungen und Kassenbuch je Person</li>
+          </ul>
+        </div>
+        <div class="rg-bild geraet"><div class="schirm">
+          <Image src={akte} widths={bildBreiten} sizes={bildGroesse} alt="Klientenakte von Sophie Bergmann (Beispieldaten) mit Reitern und den letzten Tagesberichten im Verlauf" />
+        </div></div>
+      </article>
+
+      <article class="rg-schritt" data-i="2">
+        <div class="rg-text">
+          <span class="ueber"><Icon name="wallet" groesse="k" /> Kassenbuch und HZL</span>
+          <h3>Geld auszahlen, ohne Quittungsblock.</h3>
+          <p>Die Klientin unterschreibt auf dem Bildschirm, die Buchung bekommt eine fortlaufende Belegnummer und lässt sich nicht mehr verändern. Korrigiert wird per Storno, entschieden von einer zweiten Person.</p>
+          <ul class="haken nur-statisch">
+            <li><Icon name="circle-check" groesse="k" /> Doppelte HZL-Auszahlung in derselben Woche ausgeschlossen</li>
+            <li><Icon name="circle-check" groesse="k" /> Übergabemodus: Gerät sicher an die Klient:in reichen</li>
+            <li><Icon name="circle-check" groesse="k" /> Funktioniert auch ohne Netz und überträgt später</li>
+          </ul>
+        </div>
+        <div class="rg-bild geraet"><div class="schirm mock-flaeche">
+          <div class="mock kasse" role="img" aria-label="Kassenbuch-Eintrag: HZL-Auszahlung von 60 Euro mit Unterschrift der Klientin, als unveränderlich markiert">
+            <div class="kz">
+              <div class="sym gr"><Icon name="wallet" groesse="g" /></div>
+              <div><b>Kassenbuch · Sophie B.</b><span>KW 48 · Haus am Park</span></div>
+              <span class="marker schloss"><Icon name="lock" groesse="k" /> unveränderlich</span>
+            </div>
+            <div class="buchung"><div class="sym c"><Icon name="arrow-up-right" groesse="k" /></div><div><b>HZL Auszahlung</b><span>Beleg 0412 · 29.11.2026</span></div><div class="betrag minus">− 60,00 €</div></div>
+            <div class="buchung"><div class="sym"><Icon name="arrow-down-left" groesse="k" /></div><div><b>Einzahlung Amt</b><span>Beleg 0405 · 25.11.2026</span></div><div class="betrag">+ 240,00 €</div></div>
+            <div class="unterschrift">
+              <div class="lb">Unterschrift Klientin</div>
+              <svg class="sig" viewBox="0 0 400 86" fill="none" aria-hidden="true"><path pathLength="1" d="M20 62 C 40 20, 58 18, 52 50 S 70 80, 92 40 C 104 18, 112 30, 106 52 C 102 66, 120 64, 132 44 C 140 32, 150 34, 148 50 C 147 62, 160 60, 176 40 C 186 28, 198 26, 196 44 C 194 58, 214 58, 236 36 M 230 56 C 260 50, 300 46, 340 48" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" /></svg>
+              <div class="linie"><span>Sophie B.</span><span>29.11.2026, 14:12</span></div>
+            </div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="rg-schritt" data-i="3">
+        <div class="rg-text">
+          <span class="ueber"><Icon name="file-text" groesse="k" /> Formulare und PDF</span>
+          <h3>Ihre Formulare. Ihr Briefpapier.</h3>
+          <p>Bauen Sie Protokolle, Checklisten und Berichte selbst zusammen. Name und Geburtsdatum sind schon ausgefüllt. Am Ende entsteht ein PDF in Ihrem Erscheinungsbild, auf Wunsch als Brief nach DIN 5008.</p>
+          <ul class="haken nur-statisch">
+            <li><Icon name="circle-check" groesse="k" /> Baukasten von Kurztext bis Unterschrift</li>
+            <li><Icon name="circle-check" groesse="k" /> Veröffentlichte Fassungen bleiben unverändert erhalten</li>
+            <li><Icon name="circle-check" groesse="k" /> Mehrere Protokolle als ein Sammel-PDF</li>
+          </ul>
+        </div>
+        <div class="rg-bild geraet"><div class="schirm mock-flaeche">
+          <div class="mock pdf" role="img" aria-label="Ausgefülltes Formular „Hausbesuch“ und das daraus erzeugte PDF „Bericht an das Amt“ im Briefpapier eines Musterträgers">
+            <div class="blatt a"><div class="lg">Musterträger e.V. <i></i></div><b class="bt">Hausbesuch vom 20.11.2026</b><div class="grau" style="width:60%"></div><div class="grau" style="width:80%"></div><div class="grau" style="width:40%"></div><div class="grau" style="width:70%"></div><div class="grau" style="width:55%"></div><div class="grau" style="width:75%"></div></div>
+            <div class="blatt b"><div class="lg">Musterträger e.V. <i></i></div><div class="anschrift">Bezirksamt Musterbezirk<br />Musterstraße 1<br />10000 Berlin</div><b class="bt">Bericht an das Amt</b><div>Klient:in: Klaus Muster, geb. 12.03.1978</div>
+              <div class="rot">WOHNSITUATION</div><div class="fz"><span>Zustand der Wohnung</span><span>aufgeräumt</span></div><div class="fz"><span>Mietzahlung aktuell</span><span>Ja</span></div>
+              <div class="rot">ZIELE AUS DEM HILFEPLAN</div><div class="fz"><span>Tagesstruktur</span><span>Arbeitsversuch läuft</span></div><div class="fz"><span>Umgang mit Geld</span><span>Wochenbudget hält</span></div></div>
+            <div class="formkarte"><b>Hausbesuch</b><div class="zeilef"><Icon name="user" groesse="k" /> Klaus Muster <span class="marker">vorausgefüllt</span></div><div class="zeilef"><Icon name="calendar" groesse="k" /> 18.11.2026</div><div class="zeilef"><Icon name="signature" groesse="k" /> Unterschrift <span class="marker a">fehlt noch</span></div></div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="rg-schritt dunkel" data-i="4">
+        <div class="rg-text">
+          <span class="ueber"><Icon name="messages-square" groesse="k" /> Kalender und Nachrichten</span>
+          <h3>Absprachen dort, wo die Arbeit ist.</h3>
+          <p>Termine mit Kolleg:innen und Klient:innen, Abwesenheiten, Gruppen- und Direktnachrichten. Alte Chats löschen sich nach Ihrer Frist von selbst. Hell oder dunkel, für den Nachtdienst angenehm.</p>
+          <ul class="haken nur-statisch">
+            <li><Icon name="circle-check" groesse="k" /> Klient:innen einladen, auch ohne eigenen Zugang</li>
+            <li><Icon name="circle-check" groesse="k" /> Aus einem Termin direkt Betreuungsstunden buchen</li>
+            <li><Icon name="circle-check" groesse="k" /> Bilder teilen, Smileys als Reaktion</li>
+          </ul>
+        </div>
+        <div class="rg-bild geraet"><div class="schirm">
+          <Image src={chat} widths={bildBreiten} sizes={bildGroesse} alt="Nachrichten im Dunkelmodus: Gruppe „Leitungsrunde“ mit zwei Nachrichten, Hinweis auf automatische Löschung nach 90 Tagen" />
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
