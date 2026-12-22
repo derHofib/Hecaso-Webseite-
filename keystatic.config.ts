@@ -8,6 +8,10 @@ import { config, collection, singleton, fields } from "@keystatic/core";
  * Speicher: lokal beim Entwickeln, GitHub in Produktion (siehe README,
  * „Redaktionsbereich einrichten“).
  */
+// Lokaler Speicher hier ist nur sicher, weil astro.config.mjs den
+// Redaktionsbereich im Produktionsbau ohne dieses Repo gar nicht einbaut
+// (src/lib/redaktion.mjs). Kein Abbruch an dieser Stelle: die Datei wird
+// auch von src/lib/inhalte.ts zum Lesen der Inhalte geladen.
 const repo = import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO as `${string}/${string}` | undefined;
 
 const platzhalterSchalter = fields.checkbox({
